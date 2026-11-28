@@ -11,6 +11,7 @@ import {
   nextMeeting,
   matchesFilter,
   progressPercent,
+  learningPath,
   type RoadmapFilter,
   type MeetingCategory,
 } from "../data/roadmap";
@@ -146,6 +147,27 @@ export default function ProgramRoadmap() {
             </small>
           </div>
         </div>
+        <h3>Our learning path</h3>
+        <ol className="learning-path" aria-label="Current learning progression">
+          {learningPath.map((step, index) => (
+            <li key={step.title}>
+              <a
+                className={step.status}
+                href={`#/program/meeting-${step.meetingNumber}`}
+              >
+                <small>
+                  {String(index + 1).padStart(2, "0")} ·{" "}
+                  {step.status === "completed"
+                    ? "Completed"
+                    : step.status === "upcoming"
+                      ? "Upcoming"
+                      : "Planned"}
+                </small>
+                <strong>{step.title}</strong>
+              </a>
+            </li>
+          ))}
+        </ol>
         <KickoffMeeting />
         <div
           className="roadmap-filters"

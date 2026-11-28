@@ -4,7 +4,7 @@ export const pages = {
     title: "Bayview AI Club — Learn. Build. Test.",
     heading: "Bayview AI Club",
     description:
-      "Explore AI with Bayview students. Beginner-friendly coding, experiments, and big questions in Room 129.",
+      "Explore AI with Bayview students. Beginner-friendly coding, experiments, and big questions. Next: How AI Learns: Gradient Descent; date awaiting confirmation.",
   },
   program: {
     label: "Program",
@@ -46,7 +46,7 @@ export const pages = {
     title: "Join | Bayview AI Club",
     heading: "Bring your questions. Join us.",
     description:
-      "All Bayview students are welcome. No experience needed. Room 129 · After school · 20–30 minutes.",
+      "All Bayview students are welcome. No experience needed. After school; check announcements for the confirmed date and room.",
   },
 };
 export type Page = keyof typeof pages;

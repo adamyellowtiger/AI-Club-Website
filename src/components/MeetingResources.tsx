@@ -5,6 +5,7 @@ export default function MeetingResources({ meeting }: { meeting: Meeting }) {
     { label: "Slides", href: meeting.slidesHref },
     { label: "Recap", href: meeting.recapHref },
     { label: "Lab / notebook", href: meeting.labHref },
+    { label: "Documentation / notes", href: meeting.documentationHref },
   ].filter((link) => link.href);
   return links.length ? (
     <div className="resource-links">

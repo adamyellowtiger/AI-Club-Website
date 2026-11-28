@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" role="img" aria-labelledby="title desc">
+  <title id="title">Learning, one downhill step at a time</title>
+  <desc id="desc">An illustrative squared loss curve with successive parameter updates descending from high loss toward a minimum. Horizontal axis: model parameter. Vertical axis: loss.</desc>
+  <rect width="640" height="330" rx="18" fill="#f0f7fc"/>
+  <g stroke="#d9e5ef"><path d="M78 96H596M78 158H596M78 220H596"/><path d="M188 55V266M308 55V266M428 55V266M548 55V266"/></g>
+  <path d="M78 55V266H596" fill="none" stroke="#6b8299" stroke-width="1.5"/>
+  <path d="M128 66Q338 444 548 66" fill="none" stroke="#1765ce" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="#247b75" stroke-width="2.5"><path d="M128 66L170 134L204 177L231 205L252 222L270 234L283 241L294 246L303 249L310 251"/></g>
+  <g fill="#247b75" stroke="#fff" stroke-width="2"><circle cx="128" cy="66" r="8"/><circle cx="170" cy="134" r="7"/><circle cx="204" cy="177" r="6"/><circle cx="231" cy="205" r="5.5"/><circle cx="252" cy="222" r="5"/><circle cx="270" cy="234" r="4.5"/><circle cx="283" cy="241" r="4"/><circle cx="294" cy="246" r="3.5"/><circle cx="310" cy="251" r="3.5"/></g>
+  <circle cx="338" cy="255" r="7" fill="#fff" stroke="#1765ce" stroke-width="3"/>
+  <g fill="#244560" font-family="system-ui,sans-serif" font-size="14"><text x="95" y="38">Start: high loss</text><text x="350" y="242">Minimum</text><text x="405" y="115">Small updates.</text><text x="405" y="137">Less error.</text><text x="270" y="300">Model parameter →</text><text transform="translate(32 186) rotate(-90)">Loss →</text></g>
+</svg>

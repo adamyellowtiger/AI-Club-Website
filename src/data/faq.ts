@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "What happens during meetings?",
-    a: "Meetings last about 20–30 minutes after school in Room 129. The program combines concept sessions, coding, projects, careers, and ethics. You will train models, inspect results, and test failures, with guidance for beginners.",
+    a: "Meetings are after school; check each announcement for the confirmed date and room. The program combines concept sessions, coding, projects, careers, and ethics. You will train models, inspect results, and test failures, with guidance for beginners.",
   },
   {
     q: "Where are meeting resources posted?",
@@ -17,6 +17,6 @@ export const faqs = [
   },
   {
     q: "How do I join?",
-    a: "Connect on Discord and join Google Classroom with your YRDSB gapps account. Check these channels for the next confirmed meeting date, then come to Room 129. All Bayview students are welcome.",
+    a: "Connect on Discord and join Google Classroom with your YRDSB gapps account. Check these channels for the next confirmed meeting date and room. All Bayview students are welcome.",
   },
 ];

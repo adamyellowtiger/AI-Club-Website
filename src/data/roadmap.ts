@@ -36,6 +36,12 @@ export type Meeting = {
   slidesHref?: string;
   recapHref?: string;
   labHref?: string;
+  documentationHref?: string;
+  topics?: string[];
+  lessonNote?: string;
+  results?: { evaluation: string; result: string }[];
+  relatedMeeting?: number;
+  visual?: string;
 };
 export const phases = [
   {
@@ -43,7 +49,7 @@ export const phases = [
     id: "foundations-learning",
     title: "Foundations and Learning",
     progression:
-      "AI basics → first ML model → optimization → neural networks → careers",
+      "AI basics → test & retrain → Python → gradient descent → neural networks → careers",
   },
   {
     number: 2,
@@ -74,7 +80,7 @@ export const phases = [
       "Reinforcement learning → RL coding → governance → project strategy → showcase",
   },
 ];
-// Update confirmed dates and progress here. No sessions are assumed completed.
+// Shared event source. Confirm dates before adding them; distinguish lesson plans from recorded activities.
 export const meetings: Meeting[] = [
   {
     number: 1,
@@ -88,7 +94,10 @@ export const meetings: Meeting[] = [
     time: "3:30 PM",
     duration: "30 minutes",
     summary:
-      "We explored how AI models learn from data and tested our rock-paper-scissors classifier with hand gestures to see where its predictions went wrong.",
+      "Members learned basic AI training concepts, tested version 1 of our rock-paper-scissors classifier, and contributed hand images to help improve the next version.",
+    activity:
+      "Our first official teaching meeting introduced different types of AI, training versus inference, and machine learning. Members interactively tested the classifier, explored its weaknesses, and contributed real-hand photographs for the October 30 retraining project.",
+    relatedMeeting: 2,
     goal: "Give everyone a common mental model before coding begins.",
     takeaway:
       "AI systems learn patterns from data and use learned models to make predictions or generate outputs.",
@@ -100,39 +109,79 @@ export const meetings: Meeting[] = [
     number: 2,
     phase: 1,
     category: "coding",
-    tags: ["Python", "Machine Learning"],
-    title: "Intro to Python and Machine Learning",
-    status: "upcoming",
-    date: "2026-11-24",
-    room: "Bayview Secondary School · Room TBA",
-    time: "3:30–4:15 PM",
+    tags: ["Python", "Machine Learning", "Computer Vision", "AI Tools"],
+    title: "Improving Our AI Model",
+    status: "completed",
+    date: "2026-10-30",
     summary:
-      "Follow a live Python demo in PyCharm and use our rock-paper-scissors classifier to see how models learn from mistakes. No coding experience needed.",
+      "Continuing our October 15 project, the rock-paper-scissors classifier was retrained using a collection of 60 additional real-hand photographs contributed by members, then evaluated on previously unseen test images.",
     activity:
-      "Work through short Python examples, then get an introduction to parameters, loss, and gradient descent.",
-    goal: "Read simple Python code and explain what a model changes during training.",
+      "The 60 new photos were split into 36 training, 12 validation, and 12 held-out test images. Retraining mixed the new training photos with original CGI data; validation selected the checkpoint, and testing measured its performance. The meeting connected data quality with model generalization.",
+    goal: "Test generalization: can the model recognize hands it has never seen? Explore distribution shift—when test images differ from training images, such as a new background or lighting.",
+    discussion:
+      "Leo led an exploration of ChatGPT tools and plugins, covering connections to external apps, information retrieval, and actions beyond text.",
+    measure:
+      "The 100% result applies only to 12 held-out green-background photos, not overall model accuracy. Everyday classroom generalization remains unproven. The comparison baseline was rebuilt from the original recipe rather than verified against the historical checkpoint.",
+    results: [
+      { evaluation: "New real-hand test images", result: "12/12 correct" },
+      { evaluation: "New real-hand test accuracy (12 images)", result: "100%" },
+      { evaluation: "Original CGI test images", result: "328/372 correct" },
+      { evaluation: "Original CGI test accuracy", result: "88.2%" },
+    ],
+    labHref:
+      "https://colab.research.google.com/drive/1oVdqj07XVw7bXnN-U03cDuRimpIG7Hkk",
+    slidesHref:
+      "https://docs.google.com/presentation/d/1QrBOHct0-jqxUTEF3lm5ikxL2BLGJOXn215asl0bH_M/preview",
+    documentationHref:
+      "https://docs.google.com/document/d/1XJUu_5-y7n74NWAvwiaEjIf8qGMr_Zyr15C4nRZpJGE/preview",
+    relatedMeeting: 1,
+    careerConnection:
+      "ML engineers retrain and evaluate models on unseen data. AI application developers connect models to external tools and services.",
   },
   {
     number: 3,
     phase: 1,
-    category: "concept",
-    tags: ["Math", "Machine Learning"],
-    title: "How Models Learn",
-    status: "tba",
+    category: "coding",
+    tags: ["Python", "Machine Learning"],
+    title: "Introduction to Python and Machine Learning",
+    status: "completed",
+    date: "2026-11-23",
     summary:
-      "How parameters, loss, optimization, and gradient descent fit together.",
-    optionalMath: "theta_(t+1) = theta_t - eta * grad L(theta_t)",
-    mathExplanation:
-      "theta represents the parameters, eta is the learning rate, and the gradient points toward increasing loss. Move in the opposite direction to reduce error. Calculus is not required.",
+      "A transition from experimenting with existing AI models to understanding and implementing the algorithms behind them. The meeting was rescheduled to November 23 from the tentative November 24 date.",
+    activity:
+      "The lesson covered Python variables and basic data types, arithmetic, functions and loops, live coding in PyCharm, machine learning terminology, parameters, predictions, and loss functions, preparing members for gradient descent.",
   },
   {
     number: 4,
     phase: 1,
     category: "coding",
     tags: ["Python", "Math"],
-    title: "Gradient Descent in Python",
-    status: "tba",
-    summary: "Change a learning rate and visualize how the loss responds.",
+    title: "How AI Learns: Gradient Descent",
+    status: "upcoming",
+    // The provisional December 3 date is deliberately withheld until confirmed.
+    room: "Room awaiting confirmation",
+    time: "After school",
+    duration: "25–30 minutes",
+    visual: "illustrations/gradient-descent.svg",
+    summary:
+      "How does an AI model actually learn from its mistakes? Building on our introduction to Python and machine learning, explore how models measure errors, adjust parameters, and gradually improve predictions. We’ll implement and experiment with gradient descent through a live Python demonstration.",
+    preparation:
+      "Bring a laptop if you can. Beginners are welcome; no prior calculus knowledge is needed.",
+    documentationHref:
+      "https://drive.google.com/file/d/1hlj8eQpoMqL_v4fTles--YN1i0CCS3_N/view",
+    topics: [
+      "Model parameters and predictions",
+      "Loss functions and prediction errors",
+      "The intuition behind gradient descent",
+      "Learning rates and parameter updates",
+      "Implementing gradient descent in Python",
+      "Observing how loss decreases during training",
+      "Learning rates that are too large or too small",
+      "Connections to neural networks and modern AI",
+    ],
+    optionalMath: "theta_(t+1) = theta_t - eta * grad L(theta_t)",
+    mathExplanation:
+      "Parameters change by subtracting the learning rate times the slope of the loss. We’ll begin with the downhill intuition; deriving gradients is optional.",
     activity:
       "Implement or interact with a small Python optimization example. Change the learning rate and plot the loss.",
     discussion: "Why can learning be too slow, unstable, or fail?",
@@ -181,7 +230,7 @@ export const meetings: Meeting[] = [
     phase: 2,
     category: "concept",
     tags: ["Computer Vision"],
-    title: "Computer Vision",
+    title: "Deep Learning and Computer Vision",
     status: "tba",
     summary:
       "Pixels, feature extraction, convolution, and image classification.",
@@ -478,6 +527,19 @@ export const meetings: Meeting[] = [
 export const orderedMeetings = [...meetings].sort(
   (a, b) => a.number - b.number,
 );
+export const learningPath = [
+  { title: "Introduction to artificial intelligence", meetingNumber: 1 },
+  { title: "Testing an image classification model", meetingNumber: 1 },
+  { title: "Improving and retraining an AI model", meetingNumber: 2 },
+  { title: "Introduction to Python and machine learning", meetingNumber: 3 },
+  { title: "Gradient descent", meetingNumber: 4 },
+  { title: "Neural networks", meetingNumber: 5 },
+  { title: "Building a neural network", meetingNumber: 6 },
+  { title: "Deep learning and computer vision", meetingNumber: 8 },
+].map((step) => ({
+  ...step,
+  status: meetings.find((m) => m.number === step.meetingNumber)!.status,
+}));
 export const completedMeetings = orderedMeetings.filter(
   (m) => m.status === "completed",
 );
