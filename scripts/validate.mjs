@@ -104,7 +104,13 @@ const links = [
   "illustrations/byte_resources.png",
   "resources/slides/bayview-ai-club-kickoff-preview.png",
   ...resources.map((r) => r.href),
-  ...meetings.flatMap((m) => [m.slidesHref, m.recapHref, m.labHref, m.documentationHref, m.visual]),
+  ...meetings.flatMap((m) => [
+    m.slidesHref,
+    m.recapHref,
+    m.labHref,
+    m.documentationHref,
+    m.visual,
+  ]),
   ...aiBits.flatMap((b) => [
     b.imageSrc,
     ...(b.supportingImages ?? []).map((i) => i.src),
@@ -147,6 +153,29 @@ for (const file of [
     "utf8",
   );
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    if (href.startsWith("./#/")) {
+      const [page, anchor] = href.slice(4).split("/");
+      assert.ok(
+        [
+          "home",
+          "program",
+          "meetings",
+          "resources",
+          "ai-bits",
+          "team",
+          "join",
+        ].includes(page),
+        `Unknown archive route: ${href}`,
+      );
+      if (page === "program" && anchor?.startsWith("meeting-")) {
+        const number = Number(anchor.slice(8));
+        assert.ok(
+          number === 0 || meetings.some((m) => m.number === number),
+          `Unknown archive meeting: ${href}`,
+        );
+      }
+      continue;
+    }
     if (!/^https?:|^#/.test(href))
       assert.ok(
         existsSync(new URL(`../public/${href}`, import.meta.url)),

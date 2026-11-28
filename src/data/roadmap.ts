@@ -91,8 +91,8 @@ export const meetings: Meeting[] = [
     status: "completed",
     date: "2026-10-15",
     room: "Room 130",
-    time: "After school",
-    duration: "25–30 minutes",
+    time: "3:30 PM",
+    duration: "30 minutes",
     summary:
       "Members learned basic AI training concepts, tested version 1 of our rock-paper-scissors classifier, and contributed hand images to help improve the next version.",
     activity:

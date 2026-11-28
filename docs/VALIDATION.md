@@ -14,7 +14,7 @@ GitHub branch update; not deployed. Existing edits to the roadmap and meeting hi
 ## Verification
 
 - `npm run validate`: passed, including local assets, archives, unique meeting numbers, dates, categories, and phase order. Validation now also checks documentation URLs and meeting illustrations.
-- `npm run build`: passed, including `tsc -b`. After the user's confirmation, output is JavaScript 215.62 kB (67.63 kB gzip), CSS 50.78 kB (11.25 kB gzip). The existing non-blocking Browserslist age notice remains.
+- `npm run build`: passed, including `tsc -b`. After the user's confirmation and integration of the latest `main`, output is JavaScript 216.77 kB (68.03 kB gzip), CSS 50.78 kB (11.25 kB gzip). The existing non-blocking Browserslist age notice remains.
 - No lint command or separate type-check command is configured; TypeScript checking runs as part of the build. Edited components were reviewed with the React best-practices checklist and formatted with Prettier.
 - Production preview checked with Playwright at 375, 768, and 1440 pixels on all seven routes: one H1 per page, no horizontal overflow, no observed broken images or application exceptions. Desktop and mobile meeting screenshots were visually inspected.
 - Verified the evaluation table, eight gradient descent topics, filter reset through deep links, direct-link refresh, and all 28 curriculum cards after expanding the phases. The kickoff is a separate historical card, not a duplicate curriculum meeting.
@@ -51,6 +51,10 @@ GitHub branch update; not deployed. Existing edits to the roadmap and meeting hi
 - `scripts/validate.mjs` — validate documentation links and new visual assets.
 - `public/illustrations/gradient-descent.svg` — new vector visual.
 - `docs/VALIDATION.md` — this delivery and validation record.
+
+## GitHub integration
+
+Merged the latest `origin/main` into `codex/december-website-update` before pushing. Preserved the newer slides-archive entry, the classifier project recap and its deep link, confirmed October 15 logistics, explicit-only meeting logistics, and the separate planned online-session notice. The November 24 announcement was superseded by the user's corrected November 23 history. Extended archive validation to recognize and verify the existing hash-route link. Validation, build, and the seven-route browser checks passed again after resolving the merge. The branch does not trigger the Pages workflow, which deploys on pushes to `main`.
 
 ---
 
