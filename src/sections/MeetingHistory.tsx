@@ -39,17 +39,21 @@ export default function MeetingHistory() {
         </p>
         {completedMeetings.length ? (
           completedMeetings.map((m) => (
-            <p key={m.number}>
-              <a className="text-link" href={`#/program/meeting-${m.number}`}>
-                {m.title} ↗
-              </a>{" "}
-              · {formatDate(m.date)}
-            </p>
+            <div key={m.number}>
+              <p>
+                <a className="text-link" href={`#/program/meeting-${m.number}`}>
+                  {m.title} ↗
+                </a>{" "}
+                · {formatDate(m.date)}
+              </p>
+              <p className="meeting-summary">{m.summary}</p>
+              {m.lessonNote && <p className="lesson-note">{m.lessonNote}</p>}
+            </div>
           ))
         ) : (
           <p>
-            No completed curriculum meetings have been posted yet. Recaps and materials
-            will be linked here as the year unfolds.
+            No completed curriculum meetings have been posted yet. Recaps and
+            materials will be linked here as the year unfolds.
           </p>
         )}
       </div>

@@ -8,7 +8,7 @@ const statusLabels = {
   completed: "Completed",
   current: "Current meeting",
   upcoming: "Upcoming",
-  tba: "Date TBA",
+  tba: "Planned · Date TBA",
 };
 
 export default function MeetingCard({ meeting }: { meeting: Meeting }) {
@@ -48,9 +48,16 @@ export default function MeetingCard({ meeting }: { meeting: Meeting }) {
         </div>
         <h4>{meeting.title}</h4>
         <p className="meeting-summary">{meeting.summary}</p>
+        {meeting.lessonNote && (
+          <p className="lesson-note">{meeting.lessonNote}</p>
+        )}
+        {meeting.status === "upcoming" && !meeting.date && (
+          <p className="lesson-note">Date awaiting confirmation</p>
+        )}
         {(meeting.room || meeting.time || meeting.duration) && (
           <p className="meeting-summary">
-            <strong>{meeting.room ?? site.room}</strong> · {meeting.time ?? site.time} · {meeting.duration ?? site.duration}
+            <strong>{meeting.room ?? site.room}</strong> ·{" "}
+            {meeting.time ?? site.time} · {meeting.duration ?? site.duration}
           </p>
         )}
         {meeting.highlight && (
@@ -74,6 +81,38 @@ export default function MeetingCard({ meeting }: { meeting: Meeting }) {
             <ChevronDown size={17} aria-hidden="true" />
           </summary>
           <div className="detail-body">
+            {meeting.topics && (
+              <ul className="meeting-topics">
+                {meeting.topics.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
+            )}
+            {meeting.results && (
+              <>
+                <table className="evaluation-table">
+                  <caption>Recorded retraining evaluation</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Evaluation</th>
+                      <th scope="col">Result</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {meeting.results.map((row) => (
+                      <tr key={row.evaluation}>
+                        <th scope="row">{row.evaluation}</th>
+                        <td>{row.result}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p>
+                  12/12 is a small held-out test result, not the model’s overall
+                  accuracy.
+                </p>
+              </>
+            )}
             {meeting.leader && (
               <p>
                 <strong>Led by</strong>
@@ -112,6 +151,15 @@ export default function MeetingCard({ meeting }: { meeting: Meeting }) {
               </details>
             )}
             <MeetingResources meeting={meeting} />
+            {meeting.relatedMeeting && (
+              <a
+                className="text-link"
+                href={`#/program/meeting-${meeting.relatedMeeting}`}
+              >
+                Follow the classifier project: meeting {meeting.relatedMeeting}{" "}
+                ↗
+              </a>
+            )}
           </div>
         </details>
       </div>

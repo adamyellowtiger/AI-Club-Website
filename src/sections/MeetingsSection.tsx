@@ -17,6 +17,16 @@ export default function MeetingsSection() {
             <strong>{siteNotice.label}</strong> {siteNotice.message}
           </aside>
         )}
+        {nextMeeting && (
+          <aside className="site-notice notice-event">
+            <strong>Next meeting: {nextMeeting.title}.</strong>{" "}
+            {nextMeeting.date
+              ? formatDate(nextMeeting.date)
+              : "Date awaiting confirmation"}{" "}
+            · {nextMeeting.room ?? site.room} · {nextMeeting.time ?? site.time}.
+            Check the club channels for the confirmed announcement.
+          </aside>
+        )}
         <div className="next-meeting">
           <div className="next-context">
             <p className="eyebrow">At the club</p>
@@ -41,15 +51,34 @@ export default function MeetingsSection() {
                       ? "Current"
                       : nextMeeting.date
                         ? "Upcoming"
-                        : "Date TBA"}
+                        : "Date awaiting confirmation"}
                   </span>
                 </div>
                 <h3>{nextMeeting.title}</h3>
                 <p>{nextMeeting.summary}</p>
+                {nextMeeting.visual && (
+                  <figure className="descent-figure">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${nextMeeting.visual}`}
+                      alt="A point takes successively smaller steps down a loss curve toward its minimum."
+                      width={640}
+                      height={330}
+                    />
+                    <figcaption>
+                      Predict → measure loss → adjust → repeat.
+                    </figcaption>
+                  </figure>
+                )}
                 <div className="next-facts">
                   <span>
                     <CalendarDays />
-                    <strong><time dateTime={nextMeeting.date}>{formatDate(nextMeeting.date)}</time></strong>
+                    <strong>
+                      <time dateTime={nextMeeting.date}>
+                        {nextMeeting.date
+                          ? formatDate(nextMeeting.date)
+                          : "Date awaiting confirmation"}
+                      </time>
+                    </strong>
                   </span>
                   <span>
                     <MapPin />
@@ -57,12 +86,23 @@ export default function MeetingsSection() {
                   </span>
                   <span>
                     <Clock />
-                    {nextMeeting.time ?? site.time} · {nextMeeting.duration ?? site.duration}
+                    {nextMeeting.time ?? site.time} ·{" "}
+                    {nextMeeting.duration ?? site.duration}
                   </span>
                 </div>
                 {nextMeeting.leader && <p>Led by {nextMeeting.leader}</p>}
                 {nextMeeting.preparation && (
                   <p>Prepare: {nextMeeting.preparation}</p>
+                )}
+                {nextMeeting.topics && (
+                  <details className="meeting-details">
+                    <summary>What we’ll explore</summary>
+                    <ul className="meeting-topics">
+                      {nextMeeting.topics.map((topic) => (
+                        <li key={topic}>{topic}</li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
                 <MeetingResources meeting={nextMeeting} />
                 <a

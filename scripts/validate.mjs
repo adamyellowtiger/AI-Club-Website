@@ -104,7 +104,7 @@ const links = [
   "illustrations/byte_resources.png",
   "resources/slides/bayview-ai-club-kickoff-preview.png",
   ...resources.map((r) => r.href),
-  ...meetings.flatMap((m) => [m.slidesHref, m.recapHref, m.labHref]),
+  ...meetings.flatMap((m) => [m.slidesHref, m.recapHref, m.labHref, m.documentationHref, m.visual]),
   ...aiBits.flatMap((b) => [
     b.imageSrc,
     ...(b.supportingImages ?? []).map((i) => i.src),

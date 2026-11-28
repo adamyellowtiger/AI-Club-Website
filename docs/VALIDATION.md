@@ -1,3 +1,59 @@
+# December website update · 2026-11-28
+
+GitHub branch update; not deployed. Existing edits to the roadmap and meeting history were preserved and incorporated. Older validation notes below describe earlier revisions.
+
+## Changes
+
+- Shared meeting data now records October 15, October 30, and the rescheduled November 23 meeting. The user subsequently confirmed that November's lesson activities and Leo's October segment took place, so their descriptions now use completed-activity wording.
+- Gradient descent is the next meeting across the hero, announcement, featured meeting, roadmap, and meeting index. It includes all eight requested topics, laptop preparation, beginner guidance, and the verified presenter notes. Its date and room are shown as awaiting confirmation. No calendar feed or separate calendar component exists in this implementation; the meetings index and roadmap use the shared event data.
+- October recaps connect both versions of the classifier. The retraining table reports 12/12 on the small new-photo test set and 328/372 (88.2%) on the original CGI set. The 60 new photographs were split into 36 training, 12 validation, and 12 test images. The 100% figure is explicitly limited to the 12-image test set; overall classroom generalization is not claimed. Leo's tools/plugins segment is confirmed as completed by the user.
+- Added an eight-step learning path with completed, upcoming, and planned labels while preserving the 28-meeting curriculum, five phases, routes, historical archives, and Byte illustrations.
+- Grouped original/retrained notebooks and meeting materials by meeting, added architecture documentation and presenter notes, and linked official Python learning references. Removed stale Room 129 directions from current member-facing information; historical room references remain intact.
+- Added a static, accessible loss-curve illustration in the existing blue palette. No dependencies or animations were added.
+
+## Verification
+
+- `npm run validate`: passed, including local assets, archives, unique meeting numbers, dates, categories, and phase order. Validation now also checks documentation URLs and meeting illustrations.
+- `npm run build`: passed, including `tsc -b`. After the user's confirmation, output is JavaScript 215.62 kB (67.63 kB gzip), CSS 50.78 kB (11.25 kB gzip). The existing non-blocking Browserslist age notice remains.
+- No lint command or separate type-check command is configured; TypeScript checking runs as part of the build. Edited components were reviewed with the React best-practices checklist and formatted with Prettier.
+- Production preview checked with Playwright at 375, 768, and 1440 pixels on all seven routes: one H1 per page, no horizontal overflow, no observed broken images or application exceptions. Desktop and mobile meeting screenshots were visually inspected.
+- Verified the evaluation table, eight gradient descent topics, filter reset through deep links, direct-link refresh, and all 28 curriculum cards after expanding the phases. The kickoff is a separate historical card, not a duplicate curriculum meeting.
+- Eight linked local resources returned successful HTTP responses in the browser check; the data validator additionally checks the full local asset and archive inventory.
+- All ten external URLs found in source and archive link attributes returned HTTP 200. Classroom redirects to Google sign-in as expected; HTTP reachability does not establish signed-in functionality or execution of the notebooks.
+- Connected Drive content verified the retraining results and available materials. Permission metadata confirmed `anyone` access for the two notebooks, October 30 slides, architecture documentation, and gradient descent presenter notes before linking them. No private documents were added or sharing permissions changed.
+- Screenshots, the browser-check scripts, and HTTP results are in ignored `output/playwright/`.
+
+## Sources and outstanding confirmation
+
+- [October 30 slides](https://docs.google.com/presentation/d/1QrBOHct0-jqxUTEF3lm5ikxL2BLGJOXn215asl0bH_M/preview)
+- [Retraining and architecture documentation](https://docs.google.com/document/d/1XJUu_5-y7n74NWAvwiaEjIf8qGMr_Zyr15C4nRZpJGE/preview)
+- [Gradient descent presenter notes](https://drive.google.com/file/d/1hlj8eQpoMqL_v4fTles--YN1i0CCS3_N/view)
+- The supplied brief is the source for November 23 and its lesson outline; the user's follow-up confirms those activities occurred. No attendance, outcomes, or photographs were invented.
+- December 3, 2026 is provisional and must be confirmed before deployment. Room 130 also needs confirmation. Neither is presented as a confirmed December meeting detail in the application.
+- Still needed: public links to November's meeting-specific materials; gradient descent slides and a standalone notebook if prepared. The available presenter notes are already linked. The user's confirmation that the sessions occurred does not supply additional resource links.
+
+## Changed files
+
+- `src/data/roadmap.ts` — shared meeting history, next meeting, resources, evaluation data, and learning path.
+- `src/data/site.ts` — pending room information.
+- `src/data/faq.ts` — current date/room guidance.
+- `src/navigation.ts` — route descriptions.
+- `src/components/MeetingCard.tsx` — topics, lesson caveats, results, related-project links, and status labels.
+- `src/components/MeetingResources.tsx` — documentation links.
+- `src/components/ProgramRoadmap.tsx` — eight-step learning path.
+- `src/sections/HeroSection.tsx` — next-meeting feature.
+- `src/sections/MeetingsSection.tsx` — announcement, illustration, topics, and pending logistics.
+- `src/sections/MeetingHistory.tsx` — retained summary edits and added lesson caveat.
+- `src/sections/ResourcesSection.tsx` — meeting groups and verified Python references.
+- `src/sections/HomePreview.tsx` — updated meeting directions.
+- `src/sections/JoinSection.tsx` — updated meeting directions.
+- `src/styles.css` — restrained responsive styles for the new content.
+- `scripts/validate.mjs` — validate documentation links and new visual assets.
+- `public/illustrations/gradient-descent.svg` — new vector visual.
+- `docs/VALIDATION.md` — this delivery and validation record.
+
+---
+
 # Program revision validation · 2026-10-05
 
 Production preview: `http://127.0.0.1:4174/AI-Club-Website/`.

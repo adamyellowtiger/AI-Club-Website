@@ -90,7 +90,7 @@ export default function HomePreview() {
         <div>
           <p className="eyebrow">Beginners belong here</p>
           <h2>Your next question starts with us.</h2>
-          <p>Room 129 · After school · 20–30 minutes. Bring your curiosity.</p>
+          <p>After school. Check the meeting announcement for the confirmed date and room. Bring your curiosity.</p>
         </div>
         <a className="button primary" href="#/join">
           Join the Club <ArrowUpRight size={18} />

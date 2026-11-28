@@ -23,7 +23,7 @@ export default function JoinSection() {
             You just have to wonder.
           </h2>
           <p>
-            Join other Bayview students in {site.room}. Start with the club
+            Join other Bayview students after school. Start with the club
             channels for confirmed dates and announcements.
           </p>
         </div>

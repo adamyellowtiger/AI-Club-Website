@@ -18,7 +18,7 @@ const groups = [
 ];
 export default function ResourcesSection() {
   const published = orderedMeetings.filter(
-    (m) => m.slidesHref || m.recapHref || m.labHref,
+    (m) => m.slidesHref || m.recapHref || m.labHref || m.documentationHref,
   );
   return (
     <section id="resources" className="resources-region">
@@ -93,6 +93,12 @@ export default function ResourcesSection() {
                     Meeting {m.number}: {m.title}
                   </h4>
                   <MeetingResources meeting={m} />
+                  {m.number === 4 && (
+                    <p className="small">
+                      Presenter notes for the Python demonstration. Slides and a
+                      standalone notebook will be added when available.
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
@@ -102,6 +108,24 @@ export default function ResourcesSection() {
             </p>
           )}
         </div>
+        <p className="resource-pending">
+          Introduction to Python and Machine Learning: meeting-specific
+          materials are awaiting verification. Start with the official{" "}
+          <a
+            className="text-link"
+            href="https://docs.python.org/3/tutorial/introduction.html"
+          >
+            Python introduction ↗
+          </a>{" "}
+          and{" "}
+          <a
+            className="text-link"
+            href="https://docs.python.org/3/tutorial/controlflow.html"
+          >
+            functions and loops tutorial ↗
+          </a>
+          .
+        </p>
         <details className="history-details">
           <summary>
             Previous-year meeting history <ArrowUpRight size={17} />
