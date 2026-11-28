@@ -1,7 +1,7 @@
 export const site = {
   year: "2026–27",
   school: "Bayview Secondary School",
-  room: "Room awaiting confirmation",
+  room: "Room 130",
   time: "After school",
   duration: "20–30 minutes",
   classroomCode: "7b6loaop",

@@ -158,8 +158,8 @@ export const meetings: Meeting[] = [
     tags: ["Python", "Math"],
     title: "How AI Learns: Gradient Descent",
     status: "upcoming",
-    // The provisional December 3 date is deliberately withheld until confirmed.
-    room: "Room awaiting confirmation",
+    date: "2026-12-03",
+    room: "Room 130",
     time: "After school",
     duration: "25–30 minutes",
     visual: "illustrations/gradient-descent.svg",

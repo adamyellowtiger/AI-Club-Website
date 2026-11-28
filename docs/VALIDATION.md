@@ -1,3 +1,7 @@
+# Confirmed December logistics · 2026-11-28
+
+The user confirmed December 3, 2026 and Room 130. The next meeting's shared data now includes that date and room, and the site's room summary agrees. The Python meeting remains completed on November 23. This follow-up supersedes the pending-date and deployment-hold notes below.
+
 # December website update · 2026-11-28
 
 GitHub branch update; not deployed. Existing edits to the roadmap and meeting history were preserved and incorporated. Older validation notes below describe earlier revisions.
