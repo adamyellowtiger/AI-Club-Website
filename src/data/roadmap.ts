@@ -167,8 +167,6 @@ export const meetings: Meeting[] = [
       "How does an AI model actually learn from its mistakes? Building on our introduction to Python and machine learning, explore how models measure errors, adjust parameters, and gradually improve predictions. We’ll implement and experiment with gradient descent through a live Python demonstration.",
     preparation:
       "Bring a laptop if you can. Beginners are welcome; no prior calculus knowledge is needed.",
-    documentationHref:
-      "https://drive.google.com/file/d/1hlj8eQpoMqL_v4fTles--YN1i0CCS3_N/view",
     topics: [
       "Model parameters and predictions",
       "Loss functions and prediction errors",

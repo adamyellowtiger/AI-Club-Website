@@ -93,12 +93,6 @@ export default function ResourcesSection() {
                     Meeting {m.number}: {m.title}
                   </h4>
                   <MeetingResources meeting={m} />
-                  {m.number === 4 && (
-                    <p className="small">
-                      Presenter notes for the Python demonstration. Slides and a
-                      standalone notebook will be added when available.
-                    </p>
-                  )}
                 </article>
               ))}
             </div>
