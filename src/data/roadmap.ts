@@ -158,7 +158,7 @@ export const meetings: Meeting[] = [
     tags: ["Python", "Math"],
     title: "How AI Learns: Gradient Descent",
     status: "upcoming",
-    date: "2026-12-03",
+    date: "2026-12-08",
     room: "Room 130",
     time: "After school",
     duration: "25–30 minutes",

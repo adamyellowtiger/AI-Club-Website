@@ -1,3 +1,7 @@
+# Rescheduled December meeting · 2026-11-28
+
+The user rescheduled gradient descent to Tuesday, December 8, 2026. Updated the shared meeting date; Room 130 and after-school timing remain confirmed. This supersedes the December 3 date in the historical notes below.
+
 # Confirmed December logistics · 2026-11-28
 
 The user confirmed December 3, 2026 and Room 130. The next meeting's shared data now includes that date and room, and the site's room summary agrees. The Python meeting remains completed on November 23. This follow-up supersedes the pending-date and deployment-hold notes below.
